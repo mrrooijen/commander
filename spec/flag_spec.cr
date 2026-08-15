@@ -1,7 +1,6 @@
 require "./spec_helper"
 
 describe Commander::Flag do
-
   it "parses descriptive argument from short" do
     flag = Commander::Flag.new do |flag|
       flag.name = "suffix"

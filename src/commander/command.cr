@@ -22,7 +22,7 @@ class Commander::Command
     end
   end
 
-  def initialize(help = false, flags = Flags.new)
+  def initialize(help = false, flags = Flags.new, &)
     initialize(help, flags)
     yield self
   end

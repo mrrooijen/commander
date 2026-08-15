@@ -23,7 +23,7 @@ class Commander::Flag
     @persistent = false
   end
 
-  def initialize
+  def initialize(&)
     initialize
     yield self
   end
@@ -118,24 +118,24 @@ class Commander::Flag
     return unless long != "" && !long?
     raise Exception.new(
       "Long flag '#{long}' is invalid. " +
-        "Long flags must start with a '--', followed by " +
-        "a one or more alphanumeric characters and dashes " +
-        "(i.e. '--example-flag').")
+      "Long flags must start with a '--', followed by " +
+      "a one or more alphanumeric characters and dashes " +
+      "(i.e. '--example-flag').")
   end
 
   private def validate_short_format!
     return unless short != "" && !short?
     raise Exception.new(
       "Short flag '#{short}' is invalid. " +
-        "Short flags must start with a '-', followed by " +
-        "a single alphanumeric character (i.e. '-e').")
+      "Short flags must start with a '-', followed by " +
+      "a single alphanumeric character (i.e. '-e').")
   end
 
   private def validate_flag_availability!
     return if short? || long?
     raise Exception.new(
       "Flag '#{name}' requires at least a " +
-        "short flag or a long flag.")
+      "short flag or a long flag.")
   end
 
   private def validate_default!
@@ -143,7 +143,7 @@ class Commander::Flag
     types = [String, Int32, Int64, Float32, Float64, Bool]
     raise Exception.new(
       "Flag requires a default value " +
-        "-- use #{types.join(", ")}")
+      "-- use #{types.join(", ")}")
   end
 
   private def validate_description!

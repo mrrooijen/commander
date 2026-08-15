@@ -6,7 +6,7 @@ class Commander::Flags
   def initialize(@flags = Array(Flag).new)
   end
 
-  def each
+  def each(&)
     flags.each { |flag| yield flag }
   end
 
@@ -23,7 +23,7 @@ class Commander::Flags
     flags << flag
   end
 
-  def add
+  def add(&)
     yield(flag = Flag.new)
     add(flag)
   end

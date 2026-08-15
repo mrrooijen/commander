@@ -18,7 +18,7 @@ describe Commander do
 
       it "raises an exception if both short- and long formats are missing" do
         message = "Flag 'example' requires at least a " +
-          "short flag or a long flag."
+                  "short flag or a long flag."
         expect_raises(Commander::Flag::Exception, message) do
           Commander::Command.new do |cmd|
             cmd.flags.add do |flag|
@@ -76,9 +76,9 @@ describe Commander do
 
       it "raises an exception if long flag format is invalid" do
         message = "Long flag '-example-flag' is invalid. " +
-          "Long flags must start with a '--', followed by a " +
-          "one or more alphanumeric characters and dashes " +
-          "(i.e. '--example-flag')."
+                  "Long flags must start with a '--', followed by a " +
+                  "one or more alphanumeric characters and dashes " +
+                  "(i.e. '--example-flag')."
         expect_raises(Commander::Flag::Exception, message) do
           Commander::Command.new do |cmd|
             cmd.flags.add do |flag|
@@ -92,8 +92,8 @@ describe Commander do
 
       it "raises an exception if short flag format is invalid" do
         message = "Short flag '-example' is invalid. " +
-          "Short flags must start with a '-', followed by a single " +
-          "alphanumeric character (i.e. '-e')."
+                  "Short flags must start with a '-', followed by a single " +
+                  "alphanumeric character (i.e. '-e')."
         expect_raises(Commander::Flag::Exception, message) do
           Commander::Command.new do |cmd|
             cmd.flags.add do |flag|
@@ -108,7 +108,7 @@ describe Commander do
       it "raises an exception if default doesn't exist" do
         command = Commander::Command.new
         message = "Flag requires a default value " +
-          "-- use String, Int32, Int64, Float32, Float64, Bool"
+                  "-- use String, Int32, Int64, Float32, Float64, Bool"
 
         expect_raises(Commander::Flag::Exception, message) do
           command.flags.add do |flag|
@@ -360,7 +360,7 @@ describe Commander do
         end
 
         message = "Invalid value 'not an int' for flag --example\n" +
-          "Required type: Int32"
+                  "Required type: Int32"
         expect_raises(Commander::Flag::Exception, message) do
           command.invoke(["--example", "not an int"])
         end
@@ -486,7 +486,7 @@ describe Commander do
         end
 
         message = "Invalid value 'not a float' for flag --example\n" +
-          "Required type: Float64"
+                  "Required type: Float64"
         expect_raises(Commander::Flag::Exception, message) do
           command.invoke(["--example", "not a float"])
         end
