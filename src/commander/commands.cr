@@ -7,13 +7,13 @@ class Commander::Commands
     @commands = [] of Command
   end
 
-  def each
+  def each(&)
     commands.each { |command| yield command }
   end
 
-  def add
+  def add(&)
     flags = Flags.new(@flags.select(&.persistent))
-    yield command = Command.new(false, flags)
+    yield command = Command.create(false, flags)
     add(command)
   end
 

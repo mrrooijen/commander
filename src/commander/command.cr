@@ -17,14 +17,21 @@ class Commander::Command
     @commands = Commands.new(@flags)
 
     unless help?
-      flags.add(build_help_flag)
+      flags.add :help, short: "-h", default: false, description: "Help for this command."
       commands.add(build_help_command)
     end
   end
 
-  def initialize(help = false, flags = Flags.new)
-    initialize(help, flags)
-    yield self
+  def self.create(help = false, flags = Flags.new)
+    cmd = allocate
+    cmd.initialize(help, flags)
+    cmd
+  end
+
+  def self.create(help = false, flags = Flags.new, &)
+    cmd = create(help, flags)
+    yield cmd
+    cmd
   end
 
   def run(&runner : Runner)
@@ -84,7 +91,7 @@ class Commander::Command
   end
 
   private def build_help_command
-    Command.new(true) do |cmd|
+    Command.create(true) do |cmd|
       cmd.use = "help [command]"
       cmd.short = "Help about any command."
       cmd.long = "Help about any command."
@@ -106,16 +113,6 @@ class Commander::Command
           exit 2
         end
       end
-    end
-  end
-
-  private def build_help_flag
-    Flag.new do |flag|
-      flag.name = "help"
-      flag.long = "--help"
-      flag.short = "-h"
-      flag.default = false
-      flag.description = "Help for this command."
     end
   end
 

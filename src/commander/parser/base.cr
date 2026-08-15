@@ -21,7 +21,7 @@ abstract class Commander::Parser::Base
   private def cant_take_argument!(chars, char)
     raise Exception.new(
       "Only the last flag in '-#{chars.join}' can " +
-        "take an argument.\n'-#{char}' takes an argument.")
+      "take an argument.\n'-#{char}' takes an argument.")
   end
 
   private def doesnt_take_arguments!(flag)

@@ -38,7 +38,7 @@ class Commander::Parser
 
       is_argument = true
       next_param = params[index + 1]?
-      skip_next = ->{ skip << index + 1 }
+      skip_next = -> { skip << index + 1 }
 
       FORMATS.each do |format|
         fmt = format.new(
