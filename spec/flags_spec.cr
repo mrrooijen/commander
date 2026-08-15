@@ -1,42 +1,20 @@
 require "./spec_helper"
 
 describe Commander::Flags do
-  flag_one = Commander::Flag.new do |f|
-    f.name = "what"
-    f.description = f.name
-    f.short = "-w"
-    f.default = "what"
-  end
-
-  flag_two = Commander::Flag.new do |f|
-    f.name = "even"
-    f.description = f.name
-    f.short = "-e"
-    f.default = "even"
-  end
-
-  it "can add flags individually" do
+  it "can add flags" do
     collect = Commander::Flags.new
-    collect.add flag_one
-    collect.add flag_two
+    collect.add :what, short: "-w", default: "what", description: "what"
+    collect.add :even, short: "-e", default: "even", description: "even"
 
     collect.flags.size.should eq(2)
-    collect.flags.should eq [flag_one, flag_two]
+    collect.flags.map(&.name).should eq ["what", "even"]
   end
 
-  it "can add multiple flags at once" do
-    collect = Commander::Flags.new
-    collect.add flag_two, flag_one
+  it "derives a long flag from underscores in the name" do
+    flags = Commander::Flags.new
+    flags.add :suffix_short, short: "-s", default: "", description: "suffix"
 
-    collect.flags.size.should eq(2)
-    collect.flags.should eq [flag_two, flag_one]
-  end
-
-  it "can add an array of flags" do
-    collect = Commander::Flags.new
-    collect.add [flag_two, flag_one]
-
-    collect.flags.size.should eq(2)
-    collect.flags.should eq [flag_two, flag_one]
+    flags.flags.first.long.should eq "--suffix-short"
+    flags.flags.first.name.should eq "suffix_short"
   end
 end

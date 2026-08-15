@@ -6,76 +6,32 @@ describe Commander do
       cmd.use = "my_program"
       cmd.long = "my program's (long) description."
 
-      cmd.flags.add do |flag|
-        flag.name = "suffix-short"
-        flag.short = "-s DIR"
-        flag.default = ""
-        flag.description = "Suffix specified using a short flag and descriptive argument."
-      end
+      cmd.flags.add :suffix_short, short: "-s DIR", long: "", default: "",
+        description: "Suffix specified using a short flag and descriptive argument."
 
-      cmd.flags.add do |flag|
-        flag.name = "suffix-long"
-        flag.long = "--suffix DIR"
-        flag.default = ""
-        flag.description = "Suffix specified using a long flag and descriptive argument."
-      end
+      cmd.flags.add :suffix_long, long: "--suffix DIR", default: "",
+        description: "Suffix specified using a long flag and descriptive argument."
 
-      cmd.flags.add do |flag|
-        flag.name = "suffix-dir-on-short"
-        flag.short = "-s DIR"
-        flag.long = "--suffix"
-        flag.default = ""
-        flag.description = "Suffix specified using a short flag with descriptive argument and long flag."
-      end
+      cmd.flags.add :suffix_dir_on_short, short: "-s DIR", long: "--suffix", default: "",
+        description: "Suffix specified using a short flag with descriptive argument and long flag."
 
-      cmd.flags.add do |flag|
-        flag.name = "suffix-dir-on-long"
-        flag.short = "-s"
-        flag.long = "--suffix DIR"
-        flag.default = ""
-        flag.description = "Suffix specified using a long flag with descriptive argument and short flag."
-      end
+      cmd.flags.add :suffix_dir_on_long, short: "-s", long: "--suffix DIR", default: "",
+        description: "Suffix specified using a long flag with descriptive argument and short flag."
 
-      cmd.flags.add do |flag|
-        flag.name = "suffix-dir-on-both"
-        flag.short = "-s DIR"
-        flag.long = "--suffix DIR"
-        flag.default = ""
-        flag.description = "Suffix specified using a long flag with descriptive argument and short flag with descriptive argument."
-      end
+      cmd.flags.add :suffix_dir_on_both, short: "-s DIR", long: "--suffix DIR", default: "",
+        description: "Suffix specified using a long flag with descriptive argument and short flag with descriptive argument."
 
-      cmd.flags.add do |flag|
-        flag.name = "env"
-        flag.short = "-e"
-        flag.long = "--env"
-        flag.default = "development"
-        flag.description = "The environment to run in."
-      end
+      cmd.flags.add :env, short: "-e", default: "development",
+        description: "The environment to run in."
 
-      cmd.flags.add do |flag|
-        flag.name = "port"
-        flag.short = "-p"
-        flag.long = "--port"
-        flag.default = 8080
-        flag.description = "The port to bind to."
-      end
+      cmd.flags.add :port, short: "-p", default: 8080,
+        description: "The port to bind to."
 
-      cmd.flags.add do |flag|
-        flag.name = "timeout"
-        flag.short = "-t"
-        flag.long = "--timeout"
-        flag.default = 29.5
-        flag.description = "The wait time before dropping the connection."
-      end
+      cmd.flags.add :timeout, short: "-t", default: 29.5,
+        description: "The wait time before dropping the connection."
 
-      cmd.flags.add do |flag|
-        flag.name = "verbose"
-        flag.short = "-v"
-        flag.long = "--verbose"
-        flag.default = false
-        flag.description = "Enable more verbose logging."
-        flag.persistent = true
-      end
+      cmd.flags.add :verbose, short: "-v", default: false,
+        description: "Enable more verbose logging.", persistent: true
 
       cmd.commands.add do |cmd|
         cmd.use = "kill <pid>"

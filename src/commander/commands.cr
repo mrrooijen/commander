@@ -13,7 +13,7 @@ class Commander::Commands
 
   def add(&)
     flags = Flags.new(@flags.select(&.persistent))
-    yield command = Command.new(false, flags)
+    yield command = Command.create(false, flags)
     add(command)
   end
 

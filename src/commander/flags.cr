@@ -10,22 +10,16 @@ class Commander::Flags
     flags.each { |flag| yield flag }
   end
 
-  def add(*flags)
-    add flags.to_a
-  end
-
-  def add(flags : Array(Commander::Flag))
-    flags.each { |flag| add(flag) }
-  end
-
-  def add(flag : Commander::Flag)
-    flag.validate!
-    flags << flag
-  end
-
-  def add(&)
-    yield(flag = Flag.new)
-    add(flag)
+  def add(name : Symbol, *, short : String = "", long : String? = nil, default : Types, description : String, persistent : Bool = false)
+    long_flag = long.nil? ? "--#{name.to_s.gsub('_', '-')}" : long
+    register(Flag.new do |flag|
+      flag.name = name.to_s
+      flag.short = short
+      flag.long = long_flag
+      flag.default = default
+      flag.description = description
+      flag.persistent = persistent
+    end)
   end
 
   protected def find_long(value : String)
@@ -36,5 +30,10 @@ class Commander::Flags
   protected def find_short(value : String)
     each { |flag| return flag if flag.short == value }
     nil
+  end
+
+  private def register(flag : Flag)
+    flag.validate!
+    flags << flag
   end
 end

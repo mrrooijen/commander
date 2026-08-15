@@ -30,46 +30,34 @@ cli = Commander::Command.new do |cmd|
   cmd.use  = "my_program"
   cmd.long = "my program's (long) description."
 
-  cmd.flags.add do |flag|
-    flag.name        = "env"
-    flag.short       = "-e"
-    flag.long        = "--env"
-    flag.default     = "development"
-    flag.description = "The environment to run in."
-  end
+  cmd.flags.add :env,
+    short: "-e",
+    default: "development",
+    description: "The environment to run in."
 
-  cmd.flags.add do |flag|
-    flag.name        = "port"
-    flag.short       = "-p"
-    flag.long        = "--port"
-    flag.default     = 8080
-    flag.description = "The port to bind to."
-  end
+  cmd.flags.add :port,
+    short: "-p",
+    default: 8080,
+    description: "The port to bind to."
 
-  cmd.flags.add do |flag|
-    flag.name        = "timeout"
-    flag.short       = "-t"
-    flag.long        = "--timeout"
-    flag.default     = 29.5
-    flag.description = "The wait time before dropping the connection."
-  end
+  cmd.flags.add :timeout,
+    short: "-t",
+    default: 29.5,
+    description: "The wait time before dropping the connection."
 
-  cmd.flags.add do |flag|
-    flag.name        = "verbose"
-    flag.short       = "-v"
-    flag.long        = "--verbose"
-    flag.default     = false
-    flag.description = "Enable more verbose logging."
-    flag.persistent  = true
-  end
+  cmd.flags.add :verbose,
+    short: "-v",
+    default: false,
+    description: "Enable more verbose logging.",
+    persistent: true
 
   cmd.run do |options, arguments|
-    options.string["env"]    # => "development"
-    options.int["port"]      # => 8080
-    options.float["timeout"] # => 29.5
-    options.bool["verbose"]  # => false
-    arguments                # => Array(String)
-    puts cmd.help            # => Render help screen
+    options.env      # => "development"
+    options.port     # => 8080
+    options.timeout  # => 29.5
+    options.verbose  # => false
+    arguments        # => Array(String)
+    puts cmd.help    # => Render help screen
   end
 
   cmd.commands.add do |cmd|
@@ -115,11 +103,11 @@ $ my_program -ve production --port 8443 --timeout=25 arg1 arg2 arg3 -- arg4 --ar
 
 ```crystal
 cmd.run do |options, arguments|
-  options.string["env"]    # => "production"
-  options.int["port"]      # => 8443
-  options.float["timeout"] # => 25.0
-  options.bool["verbose"]  # => true
-  arguments                # => ["arg1", "arg2", "arg3"]
+  options.env      # => "production"
+  options.port     # => 8443
+  options.timeout  # => 25.0
+  options.verbose  # => true
+  arguments        # => ["arg1", "arg2", "arg3"]
 end
 ```
 
@@ -133,9 +121,10 @@ end
   - Multi-short flags (`-fp 8080`, equivalent to `-f -p 8080`)
   - Long argument flags (`--port 8080`, `--port=8080`)
   - Long boolean flags (`--force`)
-  - Share flags with multiple commands (`verbose = Commander::Flag.new`)
-  - Persistent flags for recursively inheriting flags from a parent command (`flag.persistent = true`)
-  - Global flags by defining persistent flags on the root command (`flag.persistent = true`)
+  - Long flags are generated from the flag name (`:suffix_short` generates `--suffix-short`);
+    pass `long:` to override (pass empty string for short-only)
+  - Persistent flags for recursively inheriting flags from a parent command (`persistent: true`)
+  - Global flags by defining persistent flags on the root command (`persistent: true`)
   - Default values for each flag
   - Automatically validates, parses and casts to the correct type
     - Automatically passes all parsed `options` to `cmd.run`
